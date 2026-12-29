@@ -4,6 +4,7 @@ import '../models/user_model.dart';
 import '../screens/admin_dashboard.dart';
 import '../screens/auth_guard.dart';
 import '../screens/driver_dashboard.dart';
+import '../screens/employee/employee_profile_screen.dart';
 import '../screens/employee_dashboard.dart';
 import '../screens/login_screen.dart';
 import '../screens/profile_screen.dart';
@@ -17,6 +18,7 @@ class AppRoutes {
   static const String sessionCheck = '/session-check';
   static const String register = '/register';
   static const String employeeDashboard = '/employee-dashboard';
+  static const String employeeProfile = '/employee-profile';
   static const String driverDashboard = '/driver-dashboard';
   static const String adminDashboard = '/admin-dashboard';
   static const String profile = '/profile';
@@ -28,6 +30,10 @@ class AppRoutes {
     employeeDashboard: (_) => const AuthGuard(
       requiredRole: UserRole.employee,
       child: EmployeeDashboard(),
+    ),
+    employeeProfile: (_) => const AuthGuard(
+      requiredRole: UserRole.employee,
+      child: EmployeeProfileScreen(),
     ),
     driverDashboard: (_) => const AuthGuard(
       requiredRole: UserRole.driver,

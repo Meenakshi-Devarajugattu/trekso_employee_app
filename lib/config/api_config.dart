@@ -32,6 +32,9 @@ class ApiConfig {
 
   // Role-protected dashboard endpoints
   static const String employeeDashboard = '$baseUrl/employee/dashboard';
+
+  /// Employee self-service profile (view + permitted-field update).
+  static const String employeeProfile = '$baseUrl/employee/profile';
   static const String driverDashboard = '$baseUrl/driver/dashboard';
   static const String adminDashboard = '$baseUrl/admin/dashboard';
 

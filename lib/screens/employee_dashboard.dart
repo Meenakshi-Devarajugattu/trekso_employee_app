@@ -18,7 +18,7 @@ class EmployeeDashboard extends StatelessWidget {
             icon: const Icon(Icons.person),
             tooltip: 'Profile',
             onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.profile);
+              Navigator.pushNamed(context, AppRoutes.employeeProfile);
             },
           ),
         ],
@@ -66,7 +66,7 @@ class EmployeeDashboard extends StatelessWidget {
             CustomButton(
               text: 'View My Profile',
               onPressed: () {
-                Navigator.pushNamed(context, AppRoutes.profile);
+                Navigator.pushNamed(context, AppRoutes.employeeProfile);
               },
             ),
           ],

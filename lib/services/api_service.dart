@@ -7,10 +7,17 @@ import '../config/api_config.dart';
 
 /// Error thrown when an API request fails.
 class ApiException implements Exception {
-  const ApiException(this.message, {this.statusCode});
+  const ApiException(
+    this.message, {
+    this.statusCode,
+    this.fieldErrors = const <String, List<String>>{},
+  });
 
   final String message;
   final int? statusCode;
+
+  /// Per-field validation messages returned by the API (e.g. HTTP 422).
+  final Map<String, List<String>> fieldErrors;
 
   @override
   String toString() {
@@ -156,7 +163,42 @@ class ApiService {
             : 'Unable to complete your request. Please try again.';
     }
 
-    throw ApiException(message, statusCode: response.statusCode);
+    // Prefer the server's explanation when it sends a structured JSON error,
+    // and keep field-level validation errors for forms such as profile editing.
+    String serverMessage;
+    Map<String, List<String>> fieldErrors = const <String, List<String>>{};
+
+    if (decoded is Map) {
+      final rawMessage = decoded['message'];
+      serverMessage = rawMessage is String ? rawMessage.trim() : '';
+
+      final rawErrors = decoded['errors'];
+      if (rawErrors is Map) {
+        final parsed = <String, List<String>>{};
+        rawErrors.forEach((key, value) {
+          if (value is List) {
+            final messages = value
+                .map((item) => item.toString().trim())
+                .where((item) => item.isNotEmpty)
+                .toList();
+            if (messages.isNotEmpty) {
+              parsed[key.toString()] = messages;
+            }
+          } else if (value != null && value.toString().trim().isNotEmpty) {
+            parsed[key.toString()] = [value.toString().trim()];
+          }
+        });
+        fieldErrors = parsed;
+      }
+    } else {
+      serverMessage = '';
+    }
+
+    throw ApiException(
+      serverMessage.isNotEmpty ? serverMessage : message,
+      statusCode: response.statusCode,
+      fieldErrors: fieldErrors,
+    );
   }
 
   /// Releases the underlying HTTP client resources.
