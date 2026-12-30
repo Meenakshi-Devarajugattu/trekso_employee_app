@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../models/user_model.dart';
+import '../screens/admin/bus_list_screen.dart';
+import '../screens/admin/add_bus_screen.dart';
+import '../screens/admin/add_driver_screen.dart';
+import '../screens/admin/edit_bus_screen.dart';
+import '../screens/admin/edit_driver_screen.dart';
+import '../screens/admin/driver_assignment_screen.dart';
+import '../screens/admin/driver_detail_screen.dart';
+import '../screens/admin/driver_list_screen.dart';
 import '../screens/admin_dashboard.dart';
 import '../screens/auth_guard.dart';
 import '../screens/driver_dashboard.dart';
@@ -21,6 +29,14 @@ class AppRoutes {
   static const String employeeProfile = '/employee-profile';
   static const String driverDashboard = '/driver-dashboard';
   static const String adminDashboard = '/admin-dashboard';
+  static const String busList = '/admin/bus/list';
+  static const String addBus = '/admin/bus/add';
+  static const String editBus = '/admin/bus/edit';
+  static const String driverList = '/admin/driver/list';
+  static const String addDriver = '/admin/driver/add';
+  static const String editDriver = '/admin/driver/edit';
+  static const String driverDetail = '/admin/driver/detail';
+  static const String driverAssignment = '/admin/driver/assignment';
   static const String profile = '/profile';
 
   static Map<String, WidgetBuilder> get routes => {
@@ -41,6 +57,30 @@ class AppRoutes {
     ),
     adminDashboard: (_) =>
         const AuthGuard(requiredRole: UserRole.admin, child: AdminDashboard()),
+    busList: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: BusListScreen()),
+    addBus: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: AddBusScreen()),
+    editBus: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: EditBusScreen()),
+    driverList: (_) => const AuthGuard(
+      requiredRole: UserRole.admin,
+      child: DriverListScreen(),
+    ),
+    addDriver: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: AddDriverScreen()),
+    editDriver: (_) => const AuthGuard(
+      requiredRole: UserRole.admin,
+      child: EditDriverScreen(),
+    ),
+    driverDetail: (_) => const AuthGuard(
+      requiredRole: UserRole.admin,
+      child: DriverDetailScreen(),
+    ),
+    driverAssignment: (_) => const AuthGuard(
+      requiredRole: UserRole.admin,
+      child: DriverAssignmentScreen(),
+    ),
     profile: (_) => const AuthGuard(child: ProfileScreen()),
   };
 

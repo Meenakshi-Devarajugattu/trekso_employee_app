@@ -41,5 +41,6 @@ class ApiConfig {
   // Admin resources
   static const String adminEmployees = '$baseUrl/admin/employees';
   static const String adminBuses = '$baseUrl/admin/buses';
+  static const String adminDrivers = '$baseUrl/admin/drivers';
   static const String adminTrips = '$baseUrl/admin/trips';
 }
