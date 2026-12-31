@@ -4,11 +4,17 @@ import '../models/user_model.dart';
 import '../screens/admin/bus_list_screen.dart';
 import '../screens/admin/add_bus_screen.dart';
 import '../screens/admin/add_driver_screen.dart';
+import '../screens/admin/add_route_screen.dart';
+import '../screens/admin/add_stop_screen.dart';
 import '../screens/admin/edit_bus_screen.dart';
 import '../screens/admin/edit_driver_screen.dart';
+import '../screens/admin/edit_route_screen.dart';
+import '../screens/admin/edit_stop_screen.dart';
 import '../screens/admin/driver_assignment_screen.dart';
 import '../screens/admin/driver_detail_screen.dart';
 import '../screens/admin/driver_list_screen.dart';
+import '../screens/admin/route_list_screen.dart';
+import '../screens/admin/stop_management_screen.dart';
 import '../screens/admin_dashboard.dart';
 import '../screens/auth_guard.dart';
 import '../screens/driver_dashboard.dart';
@@ -37,6 +43,12 @@ class AppRoutes {
   static const String editDriver = '/admin/driver/edit';
   static const String driverDetail = '/admin/driver/detail';
   static const String driverAssignment = '/admin/driver/assignment';
+  static const String routeList = '/admin/route/list';
+  static const String addRoute = '/admin/route/add';
+  static const String editRoute = '/admin/route/edit';
+  static const String stopManagement = '/admin/route/stops';
+  static const String addStop = '/admin/route/stop/add';
+  static const String editStop = '/admin/route/stop/edit';
   static const String profile = '/profile';
 
   static Map<String, WidgetBuilder> get routes => {
@@ -81,6 +93,20 @@ class AppRoutes {
       requiredRole: UserRole.admin,
       child: DriverAssignmentScreen(),
     ),
+    routeList: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: RouteListScreen()),
+    addRoute: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: AddRouteScreen()),
+    editRoute: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: EditRouteScreen()),
+    stopManagement: (_) => const AuthGuard(
+      requiredRole: UserRole.admin,
+      child: StopManagementScreen(),
+    ),
+    addStop: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: AddStopScreen()),
+    editStop: (_) =>
+        const AuthGuard(requiredRole: UserRole.admin, child: EditStopScreen()),
     profile: (_) => const AuthGuard(child: ProfileScreen()),
   };
 

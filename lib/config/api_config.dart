@@ -1,4 +1,4 @@
-/// Central configuration for all backend API communication.
+﻿/// Central configuration for all backend API communication.
 ///
 /// The default host `10.0.2.2` is the Android emulator alias for the
 /// development machine's `localhost`, where the Laravel backend runs with
@@ -42,5 +42,6 @@ class ApiConfig {
   static const String adminEmployees = '$baseUrl/admin/employees';
   static const String adminBuses = '$baseUrl/admin/buses';
   static const String adminDrivers = '$baseUrl/admin/drivers';
+  static const String adminRoutes = '$baseUrl/admin/routes';
   static const String adminTrips = '$baseUrl/admin/trips';
 }

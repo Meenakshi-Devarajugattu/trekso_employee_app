@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -95,6 +95,20 @@ class ApiService {
   }) {
     return _send(
       () => _client.put(
+        _buildUri(path),
+        headers: _headers(token: token),
+        body: jsonEncode(body ?? const <String, dynamic>{}),
+      ),
+    );
+  }
+
+  Future<dynamic> patch(
+    String path, {
+    Map<String, dynamic>? body,
+    String? token,
+  }) {
+    return _send(
+      () => _client.patch(
         _buildUri(path),
         headers: _headers(token: token),
         body: jsonEncode(body ?? const <String, dynamic>{}),

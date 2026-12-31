@@ -48,6 +48,11 @@ class AdminDashboard extends StatelessWidget {
 
             SizedBox(height: 20),
 
+            // Route Management Section
+            _RouteManagementSection(),
+
+            SizedBox(height: 20),
+
             // Driver Management Section
             _DriverManagementSection(),
 
@@ -120,6 +125,96 @@ class _BusManagementSection extends StatelessWidget {
                     Icon(Icons.directions_bus_outlined),
                     SizedBox(width: 8),
                     Text('Manage Buses'),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Route Management section inside the Admin Dashboard.
+class _RouteManagementSection extends StatelessWidget {
+  const _RouteManagementSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.route_outlined,
+                  color: theme.colorScheme.primary,
+                  size: 28,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Route Management',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'Manage routes, stops and pickup/drop points',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const Divider(height: 24),
+            Text(
+              'View existing routes, add or edit route details, activate or '
+              'deactivate routes, and arrange ordered stops with pickup and '
+              'drop availability.',
+              style: theme.textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.routeList);
+                },
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.route_outlined),
+                    SizedBox(width: 8),
+                    Text('Manage Routes'),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoutes.addRoute);
+                },
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.add_road),
+                    SizedBox(width: 8),
+                    Text('Add New Route'),
                   ],
                 ),
               ),
